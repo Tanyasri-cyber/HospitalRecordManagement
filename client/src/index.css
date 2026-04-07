@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased text-slate-900 bg-slate-50 font-sans;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-glass;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-soft hover:-translate-y-1;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-2.5 rounded-xl font-medium transition-all duration-300
+    bg-gradient-to-r from-medical-blue to-medical-teal text-white
+    hover:opacity-90 hover:scale-[1.02] active:scale-[0.98]
+    shadow-lg shadow-blue-500/20;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-2.5 rounded-xl font-medium transition-all duration-300
+    bg-white border border-slate-200 text-slate-600
+    hover:bg-slate-50 hover:border-slate-300 active:bg-slate-100;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 bg-white/50
+    focus:outline-none focus:ring-2 focus:ring-medical-blue/20 focus:border-medical-blue
+    transition-all duration-200;
+  }
+}
+
+/* Vertical Timeline Line */
+.timeline-line::before {
+  content: '';
+  @apply absolute left-4 top-0 h-full w-[2px] bg-slate-200 -z-10;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-all;
+}
